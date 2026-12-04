@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hải trình Bảo vệ Chủ quyền — Bài 13: Việt Nam và Biển Đông</title>
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-light: #13315c;
+    --ocean: #1d4ed8;
+    --ocean-soft: #eff6ff;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --gold: #f59e0b;
+    --gold-soft: #fffbeb;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --bg: #eef2f6;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 14px;
+    background: linear-gradient(160deg, #0b1f3a 0%, #163a6b 55%, #0f294a 100%);
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .game-shell {
+    width: 100%;
+    max-width: 920px;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Header */
+  .topbar {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 3px solid var(--red);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--red);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  /* Screens */
+  .screen {
+    display: none;
+    padding: 24px 22px;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Start Screen */
+  .hero-box {
+    background: linear-gradient(135deg, #0b1f3a 0%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 26px 22px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .hero-box h2 {
+    margin: 0 0 8px 0;
+    font-size: 26px;
+  }
+
+  .hero-box p {
+    margin: 0 auto;
+    max-width: 640px;
+    font-size: 14.5px;
+    color: #dbeafe;
+    line-height: 1.55;
+  }
+
+  .start-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 18px;
+  }
+
+  @media (max-width: 720px) {
+    .start-grid { grid-template-columns: 1fr; }
+  }
+
+  .panel-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .panel-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 15.5px;
+    color: var(--navy);
+    border-left: 4px solid var(--red);
+    padding-left: 10px;
+  }
+
+  .input-group {
+    margin-bottom: 12px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .input-group input:focus {
+    border-color: var(--ocean);
+  }
+
+  .rules-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.8px;
+    color: #334155;
+    line-height: 1.65;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: #991b1b;
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--navy);
+    border: none;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: #cbd5e1;
+  }
+
+  /* Voyage Map (5 Stations) */
+  .voyage-map {
+    background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+    border: 1px solid #93c5fd;
+    border-radius: 12px;
+    padding: 14px 12px 10px;
+    margin-bottom: 16px;
+  }
+
+  .stations-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    position: relative;
+  }
+
+  .station {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .st-node {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 5px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #94a3b8;
+    color: #475569;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.25s;
+  }
+
+  .station.done .st-node {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .station.current .st-node {
+    background: var(--red);
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 0 0 0 3px var(--red);
+    transform: scale(1.12);
+  }
+
+  .st-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+
+  /* HUD */
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .hud { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .hud-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center;
+  }
+
+  .hud-label {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .hud-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .hud-val.timer-warn {
+    color: var(--red);
+  }
+
+  .timer-track {
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--green), var(--gold), var(--red));
+    transition: width 1s linear;
+  }
+
+  /* Question Area */
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .station-tag {
+    background: var(--ocean-soft);
+    color: var(--ocean);
+    border: 1px solid #bfdbfe;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .lifelines {
+    display: flex;
+    gap: 8px;
+  }
+
+  .life-btn {
+    background: var(--gold-soft);
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .life-btn:hover:not(:disabled) {
+    background: #fde68a;
+  }
+
+  .life-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  .q-text {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 14px 0;
+    line-height: 1.5;
+  }
+
+  .hint-box {
+    display: none;
+    background: var(--gold-soft);
+    border-left: 4px solid var(--gold);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #78350f;
+    margin-bottom: 14px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+
+  .opt-btn {
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 14.2px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: 0.18s;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--ocean);
+    background: var(--ocean-soft);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-btn.eliminated {
+    opacity: 0.28;
+    text-decoration: line-through;
+  }
+
+  .opt-btn.correct {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .opt-btn.wrong {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .opt-key {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .feedback-box {
+    display: none;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 13.8px;
+    margin-bottom: 14px;
+    line-height: 1.55;
+  }
+
+  .feedback-box.ok {
+    background: var(--green-soft);
+    border: 1px solid #86efac;
+    color: #14532d;
+  }
+
+  .feedback-box.bad {
+    background: var(--red-soft);
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+  }
+
+  .next-wrap {
+    display: none;
+    justify-content: flex-end;
+  }
+
+  /* Result & Leaderboard */
+  .result-banner {
+    background: linear-gradient(135deg, #0b1f3a, #1d4ed8);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .rank-pill {
+    display: inline-block;
+    background: var(--gold);
+    color: #0b1f3a;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .result-score {
+    font-size: 40px;
+    font-weight: 900;
+    margin: 4px 0;
+  }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .lb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .lb-table th, .lb-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .lb-table th {
+    background: #e2e8f0;
+    color: var(--navy);
+    font-weight: 800;
+  }
+
+  .lb-table tr.me {
+    background: var(--gold-soft);
+    font-weight: 700;
+  }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .actions-row button {
+    flex: 1;
+    min-width: 180px;
+  }
+</style>
+</head>
+<body>
+
+<div class="game-shell">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-badge">LỊCH SỬ 11 • BÀI 13</span>
+      <h1>⚓ Hải trình Bảo vệ Chủ quyền</h1>
+    </div>
+    <div class="top-controls">
+      <button class="icon-btn" id="btn-sound" onclick="toggleSound()">🔊 Âm thanh: Bật</button>
+      <button class="icon-btn" onclick="goHome()">🏠 Trang chủ</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: START -->
+  <div id="sc-start" class="screen active">
+    <div class="hero-box">
+      <h2>🚢 Vượt sóng Biển Đông — Khẳng định Chủ quyền</h2>
+      <p>Chỉ huy con tàu lịch sử đi qua 5 trạm hải trình trọng yếu: từ Lý Sơn, Cồn Cỏ đến Đặc khu Hoàng Sa, Đặc khu Trường Sa và Vịnh Cam Ranh bằng cách chinh phục 10 câu hỏi cốt lõi của Bài 13.</p>
+    </div>
+
+    <div class="start-grid">
+      <div class="panel-card">
+        <h3>Thông tin thủy thủ</h3>
+        <div class="input-group">
+          <label for="inp-name">Mã học sinh</label>
+          <input type="text" id="inp-name" placeholder="VD: HS01" maxlength="24">
+        </div>
+        <div class="input-group">
+          <label for="inp-class">Mã phòng (giáo viên cấp)</label>
+          <input type="text" id="inp-class" placeholder="VD: 11A1-13" maxlength="24">
+        </div>
+        <p style="font-size:12px">Chỉ nhập mã, không nhập họ tên hoặc thông tin cá nhân. Kết quả luyện tập được ghi nhận để giáo viên phân tích.</p><button class="btn-primary" onclick="startGame()">🚀 Bắt đầu hải trình</button><p id="start-msg" role="status"></p><p><a href="/">← Kho học liệu</a> · <a href="/bao-cao-hai-trinh.html">Góc tác giả</a></p>
+      </div>
+
+      <div class="panel-card">
+        <h3>Luật chơi & Cách tính điểm</h3>
+        <ul class="rules-list">
+          <li><b>10 câu hỏi</b> chia đều cho <b>5 trạm</b> trên Biển Đông (20 giây/câu).</li>
+          <li><b>Điểm chuẩn:</b> +100 điểm/câu đúng + điểm thưởng tốc độ (tối đa +40 điểm) + thưởng chuỗi đúng liên tiếp (+20 điểm).</li>
+          <li><b>2 quyền trợ giúp:</b> <i>50:50</i> (loại 2 phương án sai) và <i>Gợi ý sử liệu</i> (dùng 1 lần/lượt).</li>
+          <li><b>Xếp hạng danh hiệu:</b> Đô đốc Biển Đông, Thuyền trưởng Kiên cường, Hoa tiêu Tài ba, Thủy thủ Tập sự.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: PLAY -->
+  <div id="sc-play" class="screen">
+    <div class="voyage-map">
+      <div class="stations-row" id="stations-row"></div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-item">
+        <div class="hud-label">CÂU HỎI</div>
+        <div class="hud-val" id="hud-q">1 / 10</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">ĐIỂM SỐ</div>
+        <div class="hud-val" id="hud-score">0</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">CHUỖI ĐÚNG</div>
+        <div class="hud-val" id="hud-streak">0 🔥</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">THỜI GIAN</div>
+        <div class="hud-val" id="hud-timer">20s</div>
+      </div>
+    </div>
+
+    <div class="timer-track">
+      <div class="timer-fill" id="timer-fill"></div>
+    </div>
+
+    <div class="q-meta">
+      <span class="station-tag" id="q-station-tag">Trạm 1: Đảo Lý Sơn</span>
+      <div class="lifelines">
+        <button class="life-btn" id="life-5050" onclick="use5050()">✂️ 50:50</button>
+        <button class="life-btn" id="life-hint" onclick="useHint()">📜 Gợi ý sử liệu</button>
+      </div>
+    </div>
+
+    <p class="q-text" id="q-text"></p>
+    <div class="hint-box" id="hint-box"></div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="feedback-box" id="feedback-box"></div>
+
+    <div class="next-wrap" id="next-wrap">
+      <button class="btn-primary" style="width:auto; padding:11px 24px;" id="btn-next" onclick="nextQuestion()">Tiếp tục hải trình ➜</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESULT & RANKING -->
+  <div id="sc-result" class="screen">
+    <div class="result-banner">
+      <div class="rank-pill" id="res-rank">🏅 ĐÔ ĐỐC BIỂN ĐÔNG</div>
+      <h2 style="margin:0;" id="res-player">Hoàn thành hải trình!</h2>
+      <div class="result-score" id="res-score">0 điểm</div>
+      <div style="font-size:14px; color:#dbeafe;" id="res-msg"></div>
+    </div>
+
+    <div class="result-stats">
+      <div class="hud-item">
+        <div class="hud-label">SỐ CÂU ĐÚNG</div>
+        <div class="hud-val" id="res-correct">0 / 10</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">CHUỖI DÀI NHẤT</div>
+        <div class="hud-val" id="res-maxstreak">0 🔥</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">ĐỘ CHÍNH XÁC</div>
+        <div class="hud-val" id="res-acc">0%</div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3>🏆 Bảng xếp hạng theo mã phòng</h3>
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Mã học sinh</th>
+            <th>Mã phòng</th>
+            <th>Danh hiệu</th>
+            <th>Điểm</th>
+          </tr>
+        </thead>
+        <tbody id="lb-body"></tbody>
+      </table>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn-primary" onclick="startGame()">🔄 Chơi lại lượt mới</button>
+      <button class="btn-secondary" onclick="saveResult()">↻ Gửi lại / cập nhật kết quả</button><button class="btn-secondary" onclick="location.href='/'">← Kho học liệu</button><p id="sync-msg" role="status" style="width:100%;font-size:14px"></p><button class="btn-secondary" onclick="downloadResult()">Tải kết quả JSON dự phòng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 1. DỮ LIỆU 5 TRẠM HẢI TRÌNH ================= */
+const STATIONS = [
+  { id: 1, name: "Đảo Lý Sơn" },
+  { id: 2, name: "Đảo Cồn Cỏ" },
+  { id: 3, name: "Đặc khu Hoàng Sa" },
+  { id: 4, name: "Đặc khu Trường Sa" },
+  { id: 5, name: "Vịnh Cam Ranh" }
+];
+
+/* ================= 2. NGÂN HÀNG CÂU HỎI BÀI 13 ================= */
+const QUESTIONS = [
+  {
+    station: 1,
+    q: "Tác phẩm nào của Lê Quý Đôn (1776) ghi chép chi tiết về việc họ Nguyễn đặt Đội Hoàng Sa (70 suất người xã An Vĩnh) và Đội Bắc Hải?",
+    opts: [
+      "Đại Việt sử ký toàn thư",
+      "Phủ biên tạp lục",
+      "Lịch triều hiến chương loại chí",
+      "Gia Định thành thông chí"
+    ],
+    ans: 1,
+    hint: "Đây là cuốn sách ghi chép về tình hình Đàng Trong do nhà bác học Lê Quý Đôn biên soạn năm 1776.",
+    exp: "Phủ biên tạp lục (1776) là sử liệu xác thực chứng minh chính quyền chúa Nguyễn đã tổ chức Đội Hoàng Sa và Đội Bắc Hải mang tính nhà nước."
+  },
+  {
+    station: 1,
+    q: "Hằng năm, Đội Hoàng Sa nhận lệnh xuất phát ra quần đảo Hoàng Sa và trở về vào thời điểm nào theo âm lịch?",
+    opts: [
+      "Đi tháng Giêng, về tháng Sáu",
+      "Đi tháng Hai, về tháng Tám",
+      "Đi tháng Ba, về tháng Mười",
+      "Đi tháng Tư, về tháng Chạp"
+    ],
+    ans: 1,
+    hint: "Các binh phu mang lương đủ ăn 6 tháng, đi theo gió mùa Tây Nam và về theo gió mùa Đông Bắc.",
+    exp: "Theo Phủ biên tạp lục, Đội Hoàng Sa đi vào tháng Hai và trở về vào kì tháng Tám âm lịch hằng năm."
+  },
+  {
+    station: 2,
+    q: "Đường bờ biển của Việt Nam dài khoảng bao nhiêu km và có bao nhiêu tỉnh, thành phố giáp Biển Đông (theo cập nhật SGK 2026)?",
+    opts: [
+      "Khoảng 2.260 km — 18 tỉnh/TP",
+      "Khoảng 3.260 km — 21 tỉnh/TP",
+      "Khoảng 3.620 km — 25 tỉnh/TP",
+      "Khoảng 4.260 km — 28 tỉnh/TP"
+    ],
+    ans: 1,
+    hint: "Con số quen thuộc của đường bờ biển nước ta là trên 3.200 km, trải dài từ Quảng Ninh đến An Giang.",
+    exp: "Việt Nam có đường bờ biển dài khoảng 3.260 km với 21 tỉnh, thành phố trực thuộc trung ương giáp Biển Đông."
+  },
+  {
+    station: 2,
+    q: "Về mặt quốc phòng – an ninh, Biển Đông có vai trò chiến lược nào đối với Việt Nam?",
+    opts: [
+      "Là tuyến phòng thủ phía Đông bảo vệ vùng trời, vùng biển và đất liền",
+      "Chỉ có ý nghĩa về đánh bắt thủy sản gần bờ",
+      "Là vùng đệm ngăn cách hoàn toàn Việt Nam với thương mại quốc tế",
+      "Chỉ có giá trị du lịch, không có giá trị quân sự"
+    ],
+    ans: 0,
+    hint: "Hệ thống đảo ven bờ (như Cồn Cỏ) và hai quần đảo xa bờ tạo thành lá chắn bảo vệ đất nước từ hướng biển.",
+    exp: "Biển Đông là tuyến phòng thủ phía Đông của đất nước; hệ thống đảo, quần đảo tạo thành tuyến phòng thủ bảo vệ vững chắc đất liền."
+  },
+  {
+    station: 3,
+    q: "Năm 1835, dưới triều vua Minh Mạng, nhà nước Đại Nam đã thực hiện hoạt động khẳng định chủ quyền tiêu biểu nào tại Hoàng Sa?",
+    opts: [
+      "Xây dựng hải đăng bằng bê tông cốt thép",
+      "Cử thuyền công chở gạch đá ra dựng miếu, dựng bia đá và trồng cây",
+      "Kí Hiệp định phân định vịnh Bắc Bộ",
+      "Thành lập đặc khu hành chính Hoàng Sa"
+    ],
+    ans: 1,
+    hint: "Đây là hoạt động xây dựng công trình tâm linh và cắm mốc chủ quyền lâu dài thời Nguyễn.",
+    exp: "Năm 1835, vua Minh Mạng sai thủy quân và dân phu chở vật liệu ra Hoàng Sa dựng miếu, dựng bia đá, trồng cây để khẳng định chủ quyền."
+  },
+  {
+    station: 3,
+    q: "Bộ bản đồ nào được vẽ năm 1838 dưới thời vua Minh Mạng, thể hiện rõ hai quần đảo “Hoàng Sa” và “Vạn Lý Trường Sa” thuộc lãnh thổ Việt Nam?",
+    opts: [
+      "Hồng Đức bản đồ",
+      "Giáp Ngọ niên bình Nam đồ",
+      "Đại Nam nhất thống toàn đồ",
+      "Toản tập Thiên Nam tứ chí lộ đồ thư"
+    ],
+    ans: 2,
+    hint: "Tên bản đồ có chữ 'Đại Nam' — quốc hiệu Việt Nam thời vua Minh Mạng.",
+    exp: "Đại Nam nhất thống toàn đồ (1838) là bằng chứng địa lí – lịch sử quan trọng khẳng định chủ quyền của Việt Nam."
+  },
+  {
+    station: 4,
+    q: "Tháng 9/1951, chủ quyền của Việt Nam đối với hai quần đảo Hoàng Sa và Trường Sa được tuyên bố công khai mà không gặp sự phản đối nào tại hội nghị quốc tế nào?",
+    opts: [
+      "Hội nghị Giơ-ne-vơ",
+      "Hội nghị Hòa bình San Francisco",
+      "Hội nghị Pa-ri",
+      "Hội nghị Băng-đung"
+    ],
+    ans: 1,
+    hint: "Hội nghị quốc tế năm 1951 tại Hoa Kỳ với sự tham dự của 51 quốc gia.",
+    exp: "Tại Hội nghị Hòa bình San Francisco (9/1951), phái đoàn Quốc gia Việt Nam đã khẳng định chủ quyền đối với Hoàng Sa và Trường Sa mà không nước nào phản đối."
+  },
+  {
+    station: 4,
+    q: "Từ tháng 7/2025, hai đơn vị hành chính Hoàng Sa và Trường Sa được tổ chức với tên gọi mới là gì?",
+    opts: [
+      "Huyện đảo Hoàng Sa và Huyện đảo Trường Sa",
+      "Thị xã Hoàng Sa và Thị xã Trường Sa",
+      "Đặc khu Hoàng Sa (TP. Đà Nẵng) và Đặc khu Trường Sa (tỉnh Khánh Hòa)",
+      "Thành phố Hoàng Sa và Thành phố Trường Sa"
+    ],
+    ans: 2,
+    hint: "Đây là 2 trong số 13 đơn vị hành chính cấp đặc khu mới của Việt Nam từ tháng 7/2025.",
+    exp: "Từ tháng 7/2025, huyện Hoàng Sa và huyện Trường Sa được đổi thành đặc khu Hoàng Sa (TP. Đà Nẵng) và đặc khu Trường Sa (tỉnh Khánh Hòa)."
+  },
+  {
+    station: 5,
+    q: "Theo Công ước Liên hợp quốc về Luật Biển năm 1982 (UNCLOS), diện tích các vùng biển và thềm lục địa của Việt Nam rộng khoảng bao nhiêu?",
+    opts: [
+      "Khoảng 330 nghìn km²",
+      "Khoảng 500 nghìn km²",
+      "Khoảng 1 triệu km² (gấp 3 lần diện tích đất liền)",
+      "Khoảng 3,5 triệu km²"
+    ],
+    ans: 2,
+    hint: "Rộng gấp khoảng 3 lần diện tích đất liền Việt Nam (~331 nghìn km²).",
+    exp: "Theo UNCLOS 1982, Việt Nam có vùng biển và thềm lục địa rộng khoảng 1 triệu km², gấp 3 lần diện tích đất liền."
+  },
+  {
+    station: 5,
+    q: "Chủ trương nhất quán của Việt Nam trong giải quyết các tranh chấp chủ quyền ở Biển Đông hiện nay là gì?",
+    opts: [
+      "Giải quyết bằng biện pháp hòa bình, tuân thủ luật pháp quốc tế (UNCLOS 1982, DOC)",
+      "Sử dụng biện pháp quân sự để giải quyết dứt điểm mọi tranh chấp",
+      "Đóng cửa biển, ngừng hợp tác hàng hải với các nước trong khu vực",
+      "Chỉ giải quyết bằng thỏa thuận song phương ngoài khuôn khổ UNCLOS"
+    ],
+    ans: 0,
+    hint: "Điều 4 của Tuyên bố DOC (2002) nhấn mạnh việc không đe dọa hoặc sử dụng vũ lực.",
+    exp: "Việt Nam kiên trì giải quyết tranh chấp bằng biện pháp hòa bình trên cơ sở tôn trọng độc lập, chủ quyền và luật pháp quốc tế (UNCLOS 1982, DOC)."
+  }
+];
+
+/* ================= 3. ÂM THANH (WEB AUDIO API) ================= */
+let soundEnabled = true;
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playTone(freq, duration, type = 'sine', vol = 0.12) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  } catch (e) {}
+}
+
+function sfxCorrect() {
+  playTone(523.25, 0.12, 'triangle', 0.14);
+  setTimeout(() => playTone(659.25, 0.16, 'triangle', 0.14), 90);
+}
+
+function sfxWrong() {
+  playTone(220, 0.22, 'sawtooth', 0.1);
+  setTimeout(() => playTone(180, 0.25, 'sawtooth', 0.1), 120);
+}
+
+function sfxFinish() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+    setTimeout(() => playTone(f, 0.18, 'triangle', 0.14), i * 110);
+  });
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('btn-sound').textContent = soundEnabled ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+}
+
+/* ================= 4. TRẠNG THÁI & LOGIC TRÒ CHƠI ================= */
+const TIME_LIMIT = 20;
+const LB_KEY = 'hai_trinh_bai13_leaderboard_v1';
+
+let state = {
+  playerName: 'Thủy thủ ẩn danh',
+  playerClass: '11',
+  qIndex: 0,
+  score: 0,
+  correctCount: 0,
+  streak: 0,
+  maxStreak: 0,
+  timeLeft: TIME_LIMIT,
+  timerId: null,
+  answered: false,
+  used5050: false,
+  usedHint: false
+};
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  showScreen('sc-start');
+}
+
+function startGame() {
+  const nameVal = document.getElementById('inp-name').value.trim().toUpperCase();
+  const classVal = document.getElementById('inp-class').value.trim().toUpperCase();
+  if(!/^[A-Z0-9_-]{2,24}$/.test(nameVal)||!/^[A-Z0-9_-]{2,24}$/.test(classVal)){document.getElementById('start-msg').textContent='Nhập hai mã hợp lệ (2–24 ký tự A-Z, 0-9, _ hoặc -).';showScreen('sc-start');return;}
+  if(pending && !saved && !confirm('Kết quả trước chưa được xác nhận lưu. Bắt đầu lượt mới?'))return;
+  clearInterval(state.timerId);pending=null;saved=false;
+
+  state = {
+    playerName: nameVal,
+    attemptId: crypto.randomUUID(),
+    answers: [],
+    help: [],
+    playerClass: classVal || '11',
+    qIndex: 0,
+    score: 0,
+    correctCount: 0,
+    streak: 0,
+    maxStreak: 0,
+    timeLeft: TIME_LIMIT,
+    timerId: null,
+    answered: false,
+    used5050: false,
+    usedHint: false
+  };
+
+  document.getElementById('life-5050').disabled = false;
+  document.getElementById('life-hint').disabled = false;
+
+  showScreen('sc-play');
+  renderQuestion();
+}
+
+function renderStations(currentStationId) {
+  const row = document.getElementById('stations-row');
+  row.innerHTML = STATIONS.map(st => {
+    let cls = 'station';
+    if (st.id < currentStationId) cls += ' done';
+    else if (st.id === currentStationId) cls += ' current';
+    return `
+      <div class="${cls}">
+        <div class="st-node">${st.id < currentStationId ? '✓' : st.id}</div>
+        <div class="st-name">${st.name}</div>
+      </div>`;
+  }).join('');
+}
+
+function renderQuestion() {
+  clearInterval(state.timerId);
+  state.answered = false;
+  state.timeLeft = TIME_LIMIT;
+
+  const item = QUESTIONS[state.qIndex];
+  const stInfo = STATIONS.find(s => s.id === item.station);
+
+  renderStations(item.station);
+
+  document.getElementById('hud-q').textContent = `${state.qIndex + 1} / ${QUESTIONS.length}`;
+  document.getElementById('hud-score').textContent = state.score;
+  document.getElementById('hud-streak').textContent = `${state.streak} 🔥`;
+  document.getElementById('q-station-tag').textContent = `Trạm ${stInfo.id}: ${stInfo.name}`;
+  document.getElementById('q-text').textContent = `Câu ${state.qIndex + 1}: ${item.q}`;
+
+  const hintBox = document.getElementById('hint-box');
+  hintBox.style.display = 'none';
+  hintBox.textContent = '';
+
+  const fbBox = document.getElementById('feedback-box');
+  fbBox.style.display = 'none';
+  fbBox.className = 'feedback-box';
+
+  document.getElementById('next-wrap').style.display = 'none';
+
+  const keys = ['A', 'B', 'C', 'D'];
+  document.getElementById('options-grid').innerHTML = item.opts.map((opt, idx) => `
+    <button class="opt-btn" id="opt-${idx}" onclick="selectOption(${idx})">
+      <span class="opt-key">${keys[idx]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
+
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      handleTimeout();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const el = document.getElementById('hud-timer');
+  el.textContent = `${state.timeLeft}s`;
+  el.classList.toggle('timer-warn', state.timeLeft <= 5);
+  document.getElementById('timer-fill').style.width = `${(state.timeLeft / TIME_LIMIT) * 100}%`;
+}
+
+/* ================= 5. QUYỀN TRỢ GIÚP ================= */
+function use5050() {
+  if (state.used5050 || state.answered) return;
+  state.used5050 = true;state.help.push({q:state.qIndex,type:'5050'});
+  document.getElementById('life-5050').disabled = true;
+
+  const item = QUESTIONS[state.qIndex];
+  const wrongIndices = [0, 1, 2, 3].filter(i => i !== item.ans);
+  wrongIndices.sort(() => Math.random() - 0.5);
+  wrongIndices.slice(0, 2).forEach(i => {
+    const btn = document.getElementById(`opt-${i}`);
+    btn.disabled = true;
+    btn.classList.add('eliminated');
+  });
+  playTone(440, 0.1, 'sine', 0.1);
+}
+
+function useHint() {
+  if (state.usedHint || state.answered) return;
+  state.usedHint = true;state.help.push({q:state.qIndex,type:'hint'});
+  document.getElementById('life-hint').disabled = true;
+
+  const item = QUESTIONS[state.qIndex];
+  const hintBox = document.getElementById('hint-box');
+  hintBox.innerHTML = `<b>📜 Gợi ý sử liệu:</b> ${item.hint}`;
+  hintBox.style.display = 'block';
+  playTone(480, 0.1, 'sine', 0.1);
+}
+
+/* ================= 6. CHẤM ĐIỂM & PHẢN HỒI ================= */
+function lockOptions() {
+  for (let i = 0; i < 4; i++) {
+    const btn = document.getElementById(`opt-${i}`);
+    if (btn) btn.disabled = true;
+  }
+}
+
+function selectOption(idx) {
+  if (state.answered) return;
+  state.answers[state.qIndex]={choice:idx,left:Math.max(0,state.timeLeft)};
+  state.answered = true;
+  clearInterval(state.timerId);
+  lockOptions();
+
+  const item = QUESTIONS[state.qIndex];
+  const fbBox = document.getElementById('feedback-box');
+
+  document.getElementById(`opt-${item.ans}`).classList.add('correct');
+
+  if (idx === item.ans) {
+    state.correctCount++;
+    state.streak++;
+    if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+
+    const timeBonus = state.timeLeft * 2;
+    const streakBonus = state.streak >= 2 ? 20 : 0;
+    const gained = 100 + timeBonus + streakBonus;
+    state.score += gained;
+
+    sfxCorrect();
+    fbBox.className = 'feedback-box ok';
+    fbBox.innerHTML = `<b>✅ Chính xác! (+${gained} điểm)</b><br>${item.exp}`;
+  } else {
+    state.streak = 0;
+    document.getElementById(`opt-${idx}`).classList.add('wrong');
+    sfxWrong();
+    fbBox.className = 'feedback-box bad';
+    fbBox.innerHTML = `<b>❌ Chưa chính xác!</b><br>${item.exp}`;
+  }
+
+  document.getElementById('hud-score').textContent = state.score;
+  document.getElementById('hud-streak').textContent = `${state.streak} 🔥`;
+  fbBox.style.display = 'block';
+
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.textContent = state.qIndex === QUESTIONS.length - 1 ? '🏁 Xem kết quả & Xếp hạng' : 'Tiếp tục hải trình ➜';
+  document.getElementById('next-wrap').style.display = 'flex';
+}
+
+function handleTimeout() {
+  if (state.answered) return;
+  state.answers[state.qIndex]={choice:null,left:0};
+  state.answered = true;
+  state.streak = 0;
+  lockOptions();
+
+  const item = QUESTIONS[state.qIndex];
+  document.getElementById(`opt-${item.ans}`).classList.add('correct');
+  sfxWrong();
+
+  const fbBox = document.getElementById('feedback-box');
+  fbBox.className = 'feedback-box bad';
+  fbBox.innerHTML = '<b>⏱️ Hết giờ!</b><br>'+item.exp;
+  fbBox.style.display='block';
+  document.getElementById('hud-streak').textContent='0 🔥';
+  document.getElementById('btn-next').textContent=state.qIndex===QUESTIONS.length-1?'🏁 Xem kết quả & Xếp hạng':'Tiếp tục hải trình ➜';
+  document.getElementById('next-wrap').style.display='flex';
+}
+let pending=null,saved=false,sending=false;
+function nextQuestion(){if(!state.answered)return;if(state.qIndex+1<QUESTIONS.length){state.qIndex++;renderQuestion()}else finishGame()}
+function titleFor(n){return n>=9?'ĐÔ ĐỐC BIỂN ĐÔNG':n>=7?'THUYỀN TRƯỞNG KIÊN CƯỜNG':n>=5?'HOA TIÊU TÀI BA':'THỦY THỦ TẬP SỰ'}
+function finishGame(){
+  clearInterval(state.timerId);sfxFinish();
+  pending={version:'gemini-b13-v1',attemptId:state.attemptId,room:state.playerClass,student:state.playerName,answers:state.answers,help:state.help};
+  document.getElementById('res-rank').textContent=titleFor(state.correctCount);
+  document.getElementById('res-player').textContent=state.playerName+' · Hoàn thành hải trình!';
+  document.getElementById('res-score').textContent=state.score+' điểm';
+  document.getElementById('res-msg').textContent='Điểm trò chơi gồm điểm đúng và thưởng tốc độ, chuỗi đúng.';
+  document.getElementById('res-correct').textContent=state.correctCount+' / '+QUESTIONS.length;
+  document.getElementById('res-maxstreak').textContent=state.maxStreak+' 🔥';
+  document.getElementById('res-acc').textContent=Math.round(state.correctCount/QUESTIONS.length*100)+'%';
+  showScreen('sc-result');document.getElementById('lb-body').replaceChildren();saveResult()
+}
+async function saveResult(){
+  if(!pending||sending)return; sending=true;
+  const el=document.getElementById('sync-msg');el.textContent='Đang gửi kết quả…';
+  try{
+    const res=await fetch('/api/voyage/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pending)});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const data=await res.json();saved=true;el.textContent='Đã lưu kết quả lên máy chủ. Có thể cập nhật bảng xếp hạng.';
+    const body=document.getElementById('lb-body');body.replaceChildren();
+    data.ranking.forEach((r,i)=>{const tr=document.createElement('tr');if(r.student===pending.student)tr.className='me';[i+1,r.student,pending.room,titleFor(r.correct),r.score].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});body.append(tr)});
+  }catch(e){el.textContent='Chưa xác nhận lưu kết quả. Nhấn gửi lại hoặc tải JSON dự phòng.'}finally{sending=false}
+}
+function downloadResult(){if(!pending)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(pending,null,2)],{type:'application/json'}));a.download='B13-'+pending.student+'-'+pending.attemptId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+</script>
+</body></html>
