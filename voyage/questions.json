@@ -1,0 +1,132 @@
+[
+  {
+    "station": 1,
+    "q": "Tác phẩm nào của Lê Quý Đôn (1776) ghi chép chi tiết về việc họ Nguyễn đặt Đội Hoàng Sa (70 suất người xã An Vĩnh) và Đội Bắc Hải?",
+    "opts": [
+      "Đại Việt sử ký toàn thư",
+      "Phủ biên tạp lục",
+      "Lịch triều hiến chương loại chí",
+      "Gia Định thành thông chí"
+    ],
+    "ans": 1,
+    "hint": "Đây là cuốn sách ghi chép về tình hình Đàng Trong do nhà bác học Lê Quý Đôn biên soạn năm 1776.",
+    "exp": "Phủ biên tạp lục (1776) là sử liệu xác thực chứng minh chính quyền chúa Nguyễn đã tổ chức Đội Hoàng Sa và Đội Bắc Hải mang tính nhà nước."
+  },
+  {
+    "station": 1,
+    "q": "Hằng năm, Đội Hoàng Sa nhận lệnh xuất phát ra quần đảo Hoàng Sa và trở về vào thời điểm nào theo âm lịch?",
+    "opts": [
+      "Đi tháng Giêng, về tháng Sáu",
+      "Đi tháng Hai, về tháng Tám",
+      "Đi tháng Ba, về tháng Mười",
+      "Đi tháng Tư, về tháng Chạp"
+    ],
+    "ans": 1,
+    "hint": "Các binh phu mang lương đủ ăn 6 tháng, đi theo gió mùa Tây Nam và về theo gió mùa Đông Bắc.",
+    "exp": "Theo Phủ biên tạp lục, Đội Hoàng Sa đi vào tháng Hai và trở về vào kì tháng Tám âm lịch hằng năm."
+  },
+  {
+    "station": 2,
+    "q": "Đường bờ biển của Việt Nam dài khoảng bao nhiêu km và có bao nhiêu tỉnh, thành phố giáp Biển Đông (theo cập nhật SGK 2026)?",
+    "opts": [
+      "Khoảng 2.260 km — 18 tỉnh/TP",
+      "Khoảng 3.260 km — 21 tỉnh/TP",
+      "Khoảng 3.620 km — 25 tỉnh/TP",
+      "Khoảng 4.260 km — 28 tỉnh/TP"
+    ],
+    "ans": 1,
+    "hint": "Con số quen thuộc của đường bờ biển nước ta là trên 3.200 km, trải dài từ Quảng Ninh đến An Giang.",
+    "exp": "Việt Nam có đường bờ biển dài khoảng 3.260 km với 21 tỉnh, thành phố trực thuộc trung ương giáp Biển Đông."
+  },
+  {
+    "station": 2,
+    "q": "Về mặt quốc phòng – an ninh, Biển Đông có vai trò chiến lược nào đối với Việt Nam?",
+    "opts": [
+      "Là tuyến phòng thủ phía Đông bảo vệ vùng trời, vùng biển và đất liền",
+      "Chỉ có ý nghĩa về đánh bắt thủy sản gần bờ",
+      "Là vùng đệm ngăn cách hoàn toàn Việt Nam với thương mại quốc tế",
+      "Chỉ có giá trị du lịch, không có giá trị quân sự"
+    ],
+    "ans": 0,
+    "hint": "Hệ thống đảo ven bờ (như Cồn Cỏ) và hai quần đảo xa bờ tạo thành lá chắn bảo vệ đất nước từ hướng biển.",
+    "exp": "Biển Đông là tuyến phòng thủ phía Đông của đất nước; hệ thống đảo, quần đảo tạo thành tuyến phòng thủ bảo vệ vững chắc đất liền."
+  },
+  {
+    "station": 3,
+    "q": "Năm 1835, dưới triều vua Minh Mạng, nhà nước Đại Nam đã thực hiện hoạt động khẳng định chủ quyền tiêu biểu nào tại Hoàng Sa?",
+    "opts": [
+      "Xây dựng hải đăng bằng bê tông cốt thép",
+      "Cử thuyền công chở gạch đá ra dựng miếu, dựng bia đá và trồng cây",
+      "Kí Hiệp định phân định vịnh Bắc Bộ",
+      "Thành lập đặc khu hành chính Hoàng Sa"
+    ],
+    "ans": 1,
+    "hint": "Đây là hoạt động xây dựng công trình tâm linh và cắm mốc chủ quyền lâu dài thời Nguyễn.",
+    "exp": "Năm 1835, vua Minh Mạng sai thủy quân và dân phu chở vật liệu ra Hoàng Sa dựng miếu, dựng bia đá, trồng cây để khẳng định chủ quyền."
+  },
+  {
+    "station": 3,
+    "q": "Bộ bản đồ nào được vẽ năm 1838 dưới thời vua Minh Mạng, thể hiện rõ hai quần đảo “Hoàng Sa” và “Vạn Lý Trường Sa” thuộc lãnh thổ Việt Nam?",
+    "opts": [
+      "Hồng Đức bản đồ",
+      "Giáp Ngọ niên bình Nam đồ",
+      "Đại Nam nhất thống toàn đồ",
+      "Toản tập Thiên Nam tứ chí lộ đồ thư"
+    ],
+    "ans": 2,
+    "hint": "Tên bản đồ có chữ 'Đại Nam' — quốc hiệu Việt Nam thời vua Minh Mạng.",
+    "exp": "Đại Nam nhất thống toàn đồ (1838) là bằng chứng địa lí – lịch sử quan trọng khẳng định chủ quyền của Việt Nam."
+  },
+  {
+    "station": 4,
+    "q": "Tháng 9/1951, chủ quyền của Việt Nam đối với hai quần đảo Hoàng Sa và Trường Sa được tuyên bố công khai mà không gặp sự phản đối nào tại hội nghị quốc tế nào?",
+    "opts": [
+      "Hội nghị Giơ-ne-vơ",
+      "Hội nghị Hòa bình San Francisco",
+      "Hội nghị Pa-ri",
+      "Hội nghị Băng-đung"
+    ],
+    "ans": 1,
+    "hint": "Hội nghị quốc tế năm 1951 tại Hoa Kỳ với sự tham dự của 51 quốc gia.",
+    "exp": "Tại Hội nghị Hòa bình San Francisco (9/1951), phái đoàn Quốc gia Việt Nam đã khẳng định chủ quyền đối với Hoàng Sa và Trường Sa mà không nước nào phản đối."
+  },
+  {
+    "station": 4,
+    "q": "Từ tháng 7/2025, hai đơn vị hành chính Hoàng Sa và Trường Sa được tổ chức với tên gọi mới là gì?",
+    "opts": [
+      "Huyện đảo Hoàng Sa và Huyện đảo Trường Sa",
+      "Thị xã Hoàng Sa và Thị xã Trường Sa",
+      "Đặc khu Hoàng Sa (TP. Đà Nẵng) và Đặc khu Trường Sa (tỉnh Khánh Hòa)",
+      "Thành phố Hoàng Sa và Thành phố Trường Sa"
+    ],
+    "ans": 2,
+    "hint": "Đây là 2 trong số 13 đơn vị hành chính cấp đặc khu mới của Việt Nam từ tháng 7/2025.",
+    "exp": "Từ tháng 7/2025, huyện Hoàng Sa và huyện Trường Sa được đổi thành đặc khu Hoàng Sa (TP. Đà Nẵng) và đặc khu Trường Sa (tỉnh Khánh Hòa)."
+  },
+  {
+    "station": 5,
+    "q": "Theo Công ước Liên hợp quốc về Luật Biển năm 1982 (UNCLOS), diện tích các vùng biển và thềm lục địa của Việt Nam rộng khoảng bao nhiêu?",
+    "opts": [
+      "Khoảng 330 nghìn km²",
+      "Khoảng 500 nghìn km²",
+      "Khoảng 1 triệu km² (gấp 3 lần diện tích đất liền)",
+      "Khoảng 3,5 triệu km²"
+    ],
+    "ans": 2,
+    "hint": "Rộng gấp khoảng 3 lần diện tích đất liền Việt Nam (~331 nghìn km²).",
+    "exp": "Theo UNCLOS 1982, Việt Nam có vùng biển và thềm lục địa rộng khoảng 1 triệu km², gấp 3 lần diện tích đất liền."
+  },
+  {
+    "station": 5,
+    "q": "Chủ trương nhất quán của Việt Nam trong giải quyết các tranh chấp chủ quyền ở Biển Đông hiện nay là gì?",
+    "opts": [
+      "Giải quyết bằng biện pháp hòa bình, tuân thủ luật pháp quốc tế (UNCLOS 1982, DOC)",
+      "Sử dụng biện pháp quân sự để giải quyết dứt điểm mọi tranh chấp",
+      "Đóng cửa biển, ngừng hợp tác hàng hải với các nước trong khu vực",
+      "Chỉ giải quyết bằng thỏa thuận song phương ngoài khuôn khổ UNCLOS"
+    ],
+    "ans": 0,
+    "hint": "Điều 4 của Tuyên bố DOC (2002) nhấn mạnh việc không đe dọa hoặc sử dụng vũ lực.",
+    "exp": "Việt Nam kiên trì giải quyết tranh chấp bằng biện pháp hòa bình trên cơ sở tôn trọng độc lập, chủ quyền và luật pháp quốc tế (UNCLOS 1982, DOC)."
+  }
+]
